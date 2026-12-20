@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>bp-math-01 (test)</title></head>
+<body style="font-family:sans-serif;max-width:40em;margin:2em auto">
+<h1>bp-math-01</h1>
+<p>Blueprints (mathematics), series 01. Placeholder used to test the multi-repository layout; the first real content will be the Ducci IV blueprint.</p>
+<ul>
+<li id="t1">same-site check (wasm from /blueprints/): running…</li>
+<li id="t2">shared script check (d3 from /blueprints/): running…</li>
+</ul>
+<script>
+(async () => {
+  const base = 'https://karlesmarin.github.io/blueprints/bsr-four-four/completo/js/';
+  try {
+    const r = await fetch(base + 'graphvizlib.wasm');
+    const b = await r.arrayBuffer();
+    const ok = WebAssembly.validate(b);
+    document.getElementById('t1').textContent = 'same-site check (wasm from /blueprints/): ' + (r.ok && ok ? 'OK, ' + b.byteLength + ' bytes, valid wasm' : 'FAILED');
+  } catch (e) { document.getElementById('t1').textContent = 'same-site check: FAILED ' + e; }
+  const s = document.createElement('script');
+  s.src = base + 'd3.min.js';
+  s.onload = () => { document.getElementById('t2').textContent = 'shared script check (d3 from /blueprints/): ' + (window.d3 ? 'OK, d3 ' + d3.version : 'loaded but no d3'); };
+  s.onerror = () => { document.getElementById('t2').textContent = 'shared script check: FAILED'; };
+  document.body.appendChild(s);
+})();
+</script>
+</body></html>
