@@ -8,6 +8,7 @@
 <p id="n"></p><ul id="r"></ul>
 <script>
 let D = [];
+document.getElementById('q').value = decodeURIComponent(location.hash.slice(1));
 fetch('index.json').then(r => r.json()).then(j => { D = j.blueprints; go(); });
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function go(){
