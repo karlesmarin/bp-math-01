@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex"><title>Blueprint search (test)</title></head>
+<body style="font-family:sans-serif;max-width:48em;margin:2em auto">
+<h1>Blueprint search (test)</h1>
+<p>One index file, filtered in the browser. Test page: nothing here is part of the published atlas.</p>
+<input id="q" placeholder="title, theorem name, number…" style="width:100%;padding:.5em;font-size:1.1em" autofocus>
+<p id="n"></p><ul id="r"></ul>
+<script>
+let D = [];
+fetch('index.json').then(r => r.json()).then(j => { D = j.blueprints; go(); });
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function go(){
+  const q = document.getElementById('q').value.trim().toLowerCase(), out = [];
+  const ws = q.split(/\s+/).filter(Boolean);
+  for (const b of D) {
+    if (!ws.length) { out.push('<li><a href="'+b.url+'">'+esc(b.titulo)+'</a> <small>['+b.repo+']</small></li>'); continue; }
+    const tb = b.titulo.toLowerCase();
+    if (ws.every(w => tb.includes(w))) out.push('<li><a href="'+b.url+'">'+esc(b.titulo)+'</a> <small>['+b.repo+']</small></li>');
+    for (const s of b.enunciados) {
+      const ts = ((s.n||'')+' '+s.t).toLowerCase();
+      if (ws.every(w => ts.includes(w) || tb.includes(w))) out.push('<li>'+esc(s.n||'')+' '+esc(s.t)+' — <a href="'+b.url+'#'+encodeURIComponent(s.id)+'">'+esc(b.titulo.slice(0,60))+'</a></li>');
+    }
+  }
+  document.getElementById('n').textContent = out.length + ' results';
+  document.getElementById('r').innerHTML = out.slice(0,200).join('');
+}
+document.getElementById('q').addEventListener('input', go);
+</script></body></html>
