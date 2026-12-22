@@ -4,66 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Prueba: PDF de Zenodo dentro de la página</title>
+<title>Prueba: nuestro visor dentro de un blueprint</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 8px; }
   .barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-  button, select { font-size: 15px; padding: 6px 12px; }
+  button, a.boton { font-size: 15px; padding: 6px 12px; }
   button[aria-pressed="true"] { font-weight: bold; outline: 2px solid #1a5fb4; }
-  iframe { width: 100%; height: 80vh; border: 1px solid #999; }
-  #estado { color: #444; font-size: 14px; }
+  iframe { width: 100%; height: calc(100vh - 110px); height: calc(100dvh - 110px); border: 1px solid #999; }
+  p { margin: 4px 0 8px; font-size: 14px; color: #444; }
 </style>
 </head>
 <body>
-<p>Prueba temporal. El PDF no está guardado aquí: el navegador lo pide a
-<a href="https://zenodo.org/records/21467892">Zenodo, registro 21467892</a>.</p>
+<p>Prueba temporal: el visor de karlesmarin.github.io dentro de otra página. Aquí no se guarda ningún PDF.</p>
 <div class="barra">
-  <select id="doc">
-    <option value="1_Letter">Letter</option>
-    <option value="3_Corrigendum_v3">Corrigendum</option>
-  </select>
   <button id="en" aria-pressed="true">English</button>
   <button id="es" aria-pressed="false">Castellano</button>
   <button id="p2">Ir a la página 2</button>
-  <a id="bajar" download>Descargar</a>
-  <span id="estado"></span>
+  <a id="aparte" target="_blank" rel="noopener">Abrir el visor aparte</a>
 </div>
-<iframe id="visor" title="PDF"></iframe>
+<iframe id="visor" title="PDF" allowfullscreen></iframe>
 <script>
-const REG = '21467892', cache = new Map();
-let idioma = 'en', actual = '';
+const PAPER = 'a-closed-form-ring-identity-for-the-smeft-higgs-trilinear';
+const url = l => `/visor/${l === 'es' ? 'es/' : ''}?z=${PAPER}`;
 const $ = id => document.getElementById(id);
-async function mostrar(pagina) {
-  const nombre = `${$('doc').value}_${idioma}.pdf`;
-  $('estado').textContent = 'Pidiendo ' + nombre + ' a Zenodo…';
-  try {
-    if (!cache.has(nombre)) {
-      const t = performance.now();
-      const r = await fetch(`https://zenodo.org/api/records/${REG}/files/${nombre}/content`);
-      if (!r.ok) throw new Error('respuesta ' + r.status);
-      const datos = await r.arrayBuffer();
-      cache.set(nombre, {url: URL.createObjectURL(new Blob([datos], {type: 'application/pdf'})),
-                         kb: Math.round(datos.byteLength / 1024), s: ((performance.now() - t) / 1000).toFixed(1)});
-    }
-    const c = cache.get(nombre);
-    actual = c.url;
-    $('visor').src = c.url + (pagina ? '#page=' + pagina : '');
-    $('bajar').href = c.url;
-    $('bajar').download = nombre;
-    $('estado').textContent = `${nombre}: ${c.kb} kB en ${c.s} s`;
-  } catch (e) {
-    $('estado').textContent = 'No se pudo: ' + e.message;
-  }
-}
-for (const l of ['en', 'es']) $(l).onclick = () => {
+let idioma = 'en';
+function mostrar(l) {
   idioma = l;
   $('en').setAttribute('aria-pressed', l === 'en');
   $('es').setAttribute('aria-pressed', l === 'es');
-  mostrar();
-};
-$('doc').onchange = () => mostrar();
-$('p2').onclick = () => { $('visor').src = 'about:blank'; setTimeout(() => mostrar(2), 50); };
-mostrar();
+  $('visor').src = $('aparte').href = url(l);
+}
+$('en').onclick = () => mostrar('en');
+$('es').onclick = () => mostrar('es');
+$('p2').onclick = () => { $('visor').contentWindow.location.hash = 'page=2'; };
+mostrar('en');
 </script>
 </body>
 </html>
