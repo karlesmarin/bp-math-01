@@ -1,0 +1,6250 @@
+{
+ "slug": "dyck-divisors-rigidity",
+ "titulo": "How Many Dyck Words Do the Divisors of an Integer Make? II. Generic Rigidity and Persistent Ambiguity",
+ "autores": "Carles Marín",
+ "temas": [
+  "Combinatorics on words",
+  "divisors of integers",
+  "line arrangements",
+  "Presburger arithmetic",
+  "computer-assisted proof"
+ ],
+ "vistas": [
+  "mapa",
+  "pdf",
+  "grafo",
+  "referee",
+  "completo",
+  "pantallas"
+ ],
+ "laboratorio": "https://karlesmarin.github.io/blueprints/dyck-divisors-rigidity/index.html?solo-lab=",
+ "secciones": [
+  {
+   "id": "s0",
+   "num": "",
+   "titulo": "Introduction",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Setting (copied from the paper: §1, §2, §3, §5 and §7)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "For an integer \\(n\\ge 1\\), Rodríguez Caballero’s word \\(\\langle \\! \\langle n\\rangle \\! \\rangle _2\\) records how the divisors of \\(n\\) interleave with the doubled divisors: one reads \\(D_n\\triangle 2D_n\\) in increasing order and writes an opening bracket for elements of \\(D_n\\) and a closing bracket for elements of \\(2D_n\\). (§1)"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ W(a,b)=\\# \\{ \\langle \\! \\langle n\\rangle \\! \\rangle _2:\\ n=2^{e-1}r^as^b,\\ r\\ne s\\text{ odd primes},\\ e\\ge 1\\} ,\\qquad R(a,b)=\\# \\{ \\text{cells}\\} . \\]"
+       ],
+       "id": "a0000000004"
+      },
+      {
+       "t": "p",
+       "x": [
+        "(§1) So the excess \\(E(a,b)=R(a,b)-W(a,b)\\), the number of cells lost to coincidences of words. (§1)"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Fix \\(a,b\\ge 1\\). In units of \\(\\log s\\) put \\(\\Lambda =\\log t/\\log s\\) and \\(\\theta =\\log r/\\log s\\), where \\(t=2^e\\). For \\((\\Lambda ,\\theta )\\) in the open quadrant, off the lines \\(\\Lambda +h\\theta =\\rho \\) (\\(|h|\\le a\\), \\(\\rho \\in \\mathbb Z\\cap [-b,b]\\)), put"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ c_h=\\operatorname {clip}\\lfloor \\Lambda +h\\theta \\rfloor \\quad (-a\\le h\\le a),\\qquad \\operatorname {clip}(v)=\\min (b,\\max (-b-1,v)), \\]"
+       ],
+       "id": "a0000000005"
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ f(v)=\\min (b+1,\\max (0,v+1)),\\qquad H_i(j)=\\sum _{l=0}^{a}f(c_{i-l}+j)\\quad (0\\le i\\le a,\\ 0\\le j\\le b), \\]"
+       ],
+       "id": "a0000000006"
+      },
+      {
+       "t": "p",
+       "x": [
+        "and let \\(Z(c)=\\sum _{i,j}\\delta _{H_i(j)}\\) be the multiset of the \\(K=(a+1)(b+1)\\) values \\(H_i(j)\\), written as a formal sum (\\(\\delta _v\\) is the multiset \\(\\{ v\\} \\)). By [I, Section 6, Steps 1 and 2], the word of \\(n\\) is determined by \\(Z(c)\\) and conversely; a vector \\(c\\) is ",
+        [
+         "em",
+         "realisable"
+        ],
+        " if it comes from a point of the open quadrant off the lines, and every realisable vector is realised by primes [I, Lemma 2.3]. So \\(R(a,b)\\) is the number of realisable vectors, \\(W(a,b)\\) the number of distinct multisets \\(Z(c)\\), and two realisable vectors are ",
+        [
+         "em",
+         "equivalent"
+        ],
+        " if \\(Z(c)=Z(d)\\). A ",
+        [
+         "em",
+         "witness"
+        ],
+        " for \\(c\\) is a point \\((\\Lambda ,\\theta )\\) with \\(\\Lambda ,\\theta {\\gt}0\\) and \\(\\Lambda +h\\theta \\notin \\mathbb Z\\) for \\(|h|\\le a\\) whose vector is \\(c\\); it proves that \\(c\\) is realisable. A coordinate \\(c_h\\) is ",
+        [
+         "em",
+         "free"
+        ],
+        " if \\(-b\\le c_h\\le b-1\\), and ",
+        [
+         "em",
+         "clipped"
+        ],
+        " otherwise. We write \\(T=K=(a+1)(b+1)\\) for the largest value. (§2)"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ C_a=\\sum _{q=1}^{2a}(2a+1-q)\\frac{\\varphi (q)}{q}. \\]"
+       ],
+       "id": "a0000000007"
+      },
+      {
+       "t": "p",
+       "x": [
+        "(§1)"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "For a realisable \\(c\\) put"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ \\Sigma (c)=\\sum _{v\\in Z(c)}v=\\sum _{i=0}^{a}\\sum _{j=0}^{b}H_i(j),\\qquad \\omega (h,\\rho )=(a+1-|h|)(b+1-|\\rho |)\\quad (|h|\\le a,\\ |\\rho |\\le b), \\]"
+       ],
+       "id": "a0000000008"
+      },
+      {
+       "t": "p",
+       "x": [
+        "and order vectors coordinatewise: \\(c\\le d\\) if \\(c_h\\le d_h\\) for all \\(h\\). The ",
+        [
+         "em",
+         "fibre"
+        ],
+        " of a word is the set of realisable vectors with that word, and \\(e_h\\) is the unit vector of coordinate \\(h\\). (§3)"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ \\operatorname {Amb}(a,b)=\\# \\{ c\\text{ realisable}:\\ Z(d)=Z(c)\\text{ for some realisable }d\\ne c\\} . \\]"
+       ],
+       "id": "a0000000009"
+      },
+      {
+       "t": "p",
+       "x": [
+        "(§3)"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Write a point of the quadrant off the lines \\(\\Lambda +h\\theta \\in \\mathbb Z\\) as \\(\\Lambda =n+u\\), \\(\\theta =m+v\\) with \\(n,m\\in \\mathbb Z_{\\ge 0}\\) and \\(u,v\\in (0,1)\\). Then \\(\\lfloor \\Lambda +h\\theta \\rfloor =n+hm+\\varepsilon _h\\) with \\(\\varepsilon _h=\\lfloor u+hv\\rfloor \\), so"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ c=g(n,m,\\varepsilon ):=\\bigl(\\operatorname {clip}(n+hm+\\varepsilon _h)\\bigr)_{|h|\\le a}. \\]"
+       ],
+       "id": "a0000000010"
+      },
+      {
+       "t": "p",
+       "x": [
+        "The vector \\(\\varepsilon =(\\varepsilon _h)\\), the ",
+        [
+         "em",
+         "template"
+        ],
+        ", depends only on the cell of \\((u,v)\\) in the arrangement of the lines \\(u+hv=k\\) (\\(|h|\\le a\\), \\(k\\in \\mathbb Z\\)) in the open unit square. (§5) A ",
+        [
+         "em",
+         "piece"
+        ],
+        " \\(P=(C_P,\\varepsilon )\\) is a chamber together with a template. (§5)"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "For a template put \\(S_-(\\varepsilon )=\\sum _{h=-a}^{0}\\varepsilon _h\\). (§7) Let \\(C_+\\) be the chamber \\(0{\\lt}\\lambda +h\\mu {\\lt}1\\) (\\(|h|\\le a\\)). (§7.1)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec:intro",
+   "num": "1",
+   "titulo": "Introduction",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000011",
+     "x": [
+      "No numbered statement in this section."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Its figures and tables are below; its text is in ",
+      [
+       "a",
+       "the paper, p. 1",
+       "pdf:1"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "tabla",
+     "c": [
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "result"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "status"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "em",
+           "Level 1"
+          ]
+         ],
+         "ancho": "2"
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "2.3",
+           "#prop:Da"
+          ],
+          " (linear term \\(D_a\\) of \\(R(a,b)\\); period divides \\(P_a\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof, a consequence of the published count (checked exactly, \\(a\\le 6\\), every class mod \\(\\operatorname {lcm}(1,\\dots ,2a)\\)); minimal period \\(=P_a\\): exact enumeration \\(a\\le 6\\)"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "3.1",
+           "#prop:wall"
+          ],
+          " (wall weights)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL (a), (c) and \\(\\omega \\ge 1\\); the crossing argument (b): written proof"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corollary ",
+          [
+           "a",
+           "3.2",
+           "#cor:antichain"
+          ],
+          " (antichains)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL (ii), (iii); (i): written proof"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "3.5",
+           "#prop:fibre"
+          ],
+          " (fibres \\(\\le 4ab+1\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof (finite checks, \\(a\\le 3\\), \\(b\\le 15\\))"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Lemma ",
+          [
+           "a",
+           "3.6",
+           "#lem:amb"
+          ],
+          " (\\(E\\le \\operatorname {Amb}\\le 2E\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL (the counting lemma)"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "3.7",
+           "#thm:moments"
+          ],
+          ", Proposition ",
+          [
+           "a",
+           "3.8",
+           "#prop:momentsQ"
+          ],
+          " (finitely many power sums)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof; the minimal number: exact enumeration \\(a\\le 3\\), \\(b\\le 20\\)"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "3.9",
+           "#prop:burnside"
+          ],
+          " (\\(W(a,a)\\le (R(a,a)+2a+1)/2\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL the counting step (\\(2W\\le R+f\\)); the geometric step: written proof"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "3.11",
+           "#prop:pair-a2"
+          ],
+          " (one pair of \\(a=2\\), every \\(b\\ge 2\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof (checked \\(b\\le 300\\))"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "4.1",
+           "#prop:dim"
+          ],
+          " (dimension criterion)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "5.1",
+           "#thm:reduction"
+          ],
+          " (finite reduction)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof; the encoding tested on exact data, \\(a\\le 3\\), \\(b\\le 200\\) (Appendix A)"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "em",
+           "Level 2"
+          ]
+         ],
+         "ancho": "2"
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "6.1",
+           "#thm:rigid"
+          ],
+          ": \\(E(a,b)=O(b)\\), \\(W(a,b)=C_ab^2+O(b)\\) for \\(a=2,3,4,5\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "computer-assisted, conditional on the correctness of the program and of Theorem ",
+          [
+           "a",
+           "5.1",
+           "#thm:reduction"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corollary ",
+          [
+           "a",
+           "6.2",
+           "#cor:faith"
+          ],
+          " (\\(\\operatorname {Amb}/R=\\Theta _a(1/b)\\) for \\(a=2,\\dots ,5\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "computer-assisted: a written consequence of Theorem ",
+          [
+           "a",
+           "6.1",
+           "#thm:rigid"
+          ],
+          " and Lemma ",
+          [
+           "a",
+           "3.6",
+           "#lem:amb"
+          ],
+          " (data in Table ",
+          [
+           "a",
+           "3",
+           "#tab:faith"
+          ],
+          ")"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "6.3",
+           "#prop:twonum"
+          ],
+          " (two numerations of one progression)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL (i), and (ii) as a line of the arrangement that separates the two points; (iii), (iv): written proof"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corollary ",
+          [
+           "a",
+           "6.4",
+           "#cor:persist"
+          ],
+          " (ambiguity of positive section measure, every \\(a\\ge 2\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof (segments checked in exact arithmetic, \\(a\\le 6\\), \\(b\\le 60\\))"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corollary ",
+          [
+           "a",
+           "6.5",
+           "#cor:deep"
+          ],
+          " (no coincidence between two deep cells, \\(a=3,4,5\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "computer-assisted"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "7.1",
+           "#prop:tau"
+          ],
+          " (the identity for \\(\\tau \\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL; Corollary ",
+          [
+           "a",
+           "7.2",
+           "#cor:tau"
+          ],
+          " (the \\(109\\) candidates): computer-assisted"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "7.4",
+           "#prop:levels"
+          ],
+          " (levels of \\(C_+\\), every \\(a\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Lemma ",
+          [
+           "a",
+           "7.5",
+           "#lem:formal"
+          ],
+          ", Theorem ",
+          [
+           "a",
+           "7.6",
+           "#thm:allpos"
+          ],
+          " (all-positive chamber, every \\(a\\ge 2\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof (checked: Corollary ",
+          [
+           "a",
+           "7.9",
+           "#cor:allpos-count"
+          ],
+          ", \\(a\\le 6\\); all templates, \\(a\\le 15\\))"
+         ],
+         "ancho": ""
+        }
+       ]
+      }
+     ],
+     "id": "tab:status"
+    },
+    {
+     "t": "nota",
+     "clase": "pie",
+     "x": [
+      "Table 1 Status of the results, row by row (Levels 1 and 2; the categories are explained at the end of the table)."
+     ]
+    },
+    {
+     "t": "nota",
+     "clase": "tabcolour",
+     "x": [
+      "Colour: the paper’s own colours (see the caption)."
+     ]
+    },
+    {
+     "t": "tabla",
+     "c": [
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "result"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "status"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "7.8",
+           "#prop:P678"
+          ],
+          " (candidates only in \\(C_+\\); one row forces \\(m'=m\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "computer-assisted (\\(a\\le 6\\); \\(a=6\\) without regression)"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "7.10",
+           "#thm:nonint"
+          ],
+          " (the shift is never an integer)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle/HOL (the whole statement)"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corollary ",
+          [
+           "a",
+           "7.11",
+           "#cor:C2plus"
+          ],
+          " ((C1), (C2) inside \\(C_+\\)) written proof, from written and formalised results Conjecture ",
+          [
+           "a",
+           "7.12",
+           "#conj:uniform"
+          ],
+          " (candidates only in \\(C_+\\)) conjecture (checked \\(a\\le 6\\)) Theorem ",
+          [
+           "a",
+           "8.1",
+           "#thm:D"
+          ],
+          " (Lemma D for \\(a=3\\), \\(b\\ge 317\\)) computer-assisted (Lemmas ",
+          [
+           "a",
+           "8.3",
+           "#lem:C"
+          ],
+          " and ",
+          [
+           "a",
+           "8.4",
+           "#lem:S"
+          ],
+          ": written proof) ",
+          [
+           "em",
+           "Level 3"
+          ],
+          " Proposition ",
+          [
+           "a",
+           "9.1",
+           "#prop:Os"
+          ],
+          " (\\(O(s)\\) for \\(a=3\\)) Isabelle/HOL Theorem ",
+          [
+           "a",
+           "9.2",
+           "#thm:F"
+          ],
+          " (families \\(F_1,\\dots ,F_5\\)) Isabelle/HOL the identities and the witnesses; the counts: written proof Theorem ",
+          [
+           "a",
+           "9.4",
+           "#thm:S1"
+          ],
+          " (family \\(S_1\\)) Isabelle/HOL the witnesses; the words, their equality and the count: written proof Corollary ",
+          [
+           "a",
+           "9.5",
+           "#cor:fibre4"
+          ],
+          " (a fibre with at least four cells) Isabelle/HOL the equality of the four multisets; that the fibre has exactly four cells: observed Theorem ",
+          [
+           "a",
+           "9.7",
+           "#thm:a3-families"
+          ],
+          " (lower bound by the coincidence graph) Isabelle/HOL the counting implication; its premises are the results above Conjecture ",
+          [
+           "a",
+           "9.8",
+           "#conj:a3"
+          ],
+          ": the list is complete (\\(\\Rightarrow \\)), formula for \\(E(3,b)\\) conjecture exact enumeration \\(b\\le 170\\), some \\(b\\le 400\\) ",
+          [
+           "em",
+           "Section 10"
+          ],
+          " Proposition ",
+          [
+           "a",
+           "10.6",
+           "#prop:Nj"
+          ],
+          " (fibre counts of fixed size are quasipolynomials of degree \\(\\le 1\\)) written proof, conditional on rigidity (so computer-assisted for \\(a=2,\\dots ,5\\)) Proposition ",
+          [
+           "a",
+           "10.10",
+           "#prop:wallk"
+          ],
+          " (wall weights for \\(k\\) primes) written proof (checked on the shape \\((2,2,3)\\))"
+         ],
+         "ancho": ""
+        }
+       ]
+      }
+     ],
+     "id": "a0000000012"
+    },
+    {
+     "t": "nota",
+     "clase": "pie",
+     "x": [
+      "Table 1 Status of the results (continued). ",
+      [
+       "em",
+       "Written proof"
+      ],
+      ": a mathematical argument given in the paper. ",
+      [
+       "em",
+       "Isabelle/HOL"
+      ],
+      ": the stated part is checked by the proof assistant (Section 1, Formalisation). ",
+      [
+       "em",
+       "Computer-assisted"
+      ],
+      ": a written reduction plus a finite exact computation in rational arithmetic that the result needs; no proof assistant was used for these, and the programs have not been checked by a human referee. ",
+      [
+       "em",
+       "Exact enumeration"
+      ],
+      ": exact data, with no conclusion for all \\(b\\). ",
+      [
+       "em",
+       "Conjecture"
+      ],
+      ": not proved. The finite checks in parentheses, and the independent re-computations by an AI agent, are described in Appendix A. Row colours: written proof, written proof with a part checked in Isabelle/HOL, computer-assisted, conjecture (two shades alternate within a category)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec:setting",
+   "num": "2",
+   "titulo": "Setting, two tools, and the linear term of \\(R(a,b)\\)",
+   "resultados": [
+    {
+     "id": "lem:M",
+     "tipo": "lemma",
+     "num": "2.1",
+     "titulo": "Lemma M: elementary move",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "total"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 9,
+     "usa": []
+    },
+    {
+     "id": "lem:P",
+     "tipo": "lemma",
+     "num": "2.2",
+     "titulo": "Lemma P: exact point",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 9,
+     "usa": []
+    },
+    {
+     "id": "prop:Da",
+     "tipo": "proposition",
+     "num": "2.3",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 10,
+     "usa": []
+    },
+    {
+     "id": "rem:Da-lit",
+     "tipo": "remark",
+     "num": "2.4",
+     "titulo": "literature, and what is checked",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 10,
+     "usa": [
+      "prop:Da"
+     ]
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": []
+  },
+  {
+   "id": "sec:walls",
+   "num": "3",
+   "titulo": "Wall weights and fibres",
+   "resultados": [
+    {
+     "id": "prop:wall",
+     "tipo": "proposition",
+     "num": "3.1",
+     "titulo": "wall weights",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 12,
+     "usa": [
+      "lem:M"
+     ]
+    },
+    {
+     "id": "cor:antichain",
+     "tipo": "corollary",
+     "num": "3.2",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 12,
+     "usa": [
+      "prop:wall"
+     ]
+    },
+    {
+     "id": "rem:presentation",
+     "tipo": "remark",
+     "num": "3.3",
+     "titulo": "what \\(E\\) counts: the arrangement, and generic words",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 12,
+     "usa": [
+      "lem:P",
+      "cor:antichain"
+     ]
+    },
+    {
+     "id": "auto:remark-3.4",
+     "tipo": "remark",
+     "num": "3.4",
+     "titulo": "how much the balance filters",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 13,
+     "usa": [
+      "cor:antichain"
+     ]
+    },
+    {
+     "id": "prop:fibre",
+     "tipo": "proposition",
+     "num": "3.5",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 13,
+     "usa": [
+      "cor:antichain"
+     ]
+    },
+    {
+     "id": "lem:amb",
+     "tipo": "lemma",
+     "num": "3.6",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 14,
+     "usa": []
+    },
+    {
+     "id": "thm:moments",
+     "tipo": "theorem",
+     "num": "3.7",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 14,
+     "usa": []
+    },
+    {
+     "id": "prop:momentsQ",
+     "tipo": "proposition",
+     "num": "3.8",
+     "titulo": "written proof",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 14,
+     "usa": [
+      "thm:moments",
+      "thm:reduction"
+     ]
+    },
+    {
+     "id": "prop:burnside",
+     "tipo": "proposition",
+     "num": "3.9",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 15,
+     "usa": []
+    },
+    {
+     "id": "rem:exchange",
+     "tipo": "remark",
+     "num": "3.10",
+     "titulo": "exchanging the primes when \\(a\\ne b\\); written proof for the first part",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 15,
+     "usa": [
+      "prop:burnside"
+     ]
+    },
+    {
+     "id": "prop:pair-a2",
+     "tipo": "proposition",
+     "num": "3.11",
+     "titulo": "written proof",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 16,
+     "usa": [
+      "lem:M",
+      "rem:exchange"
+     ]
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": []
+  },
+  {
+   "id": "sec:dim",
+   "num": "4",
+   "titulo": "The dimension criterion",
+   "resultados": [
+    {
+     "id": "prop:dim",
+     "tipo": "proposition",
+     "num": "4.1",
+     "titulo": "dimension criterion",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 16,
+     "usa": []
+    },
+    {
+     "id": "auto:remark-4.2",
+     "tipo": "remark",
+     "num": "4.2",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 17,
+     "usa": [
+      "prop:dim"
+     ]
+    },
+    {
+     "id": "rem:effective",
+     "tipo": "remark",
+     "num": "4.3",
+     "titulo": "effectivity",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 17,
+     "usa": [
+      "prop:dim"
+     ]
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": []
+  },
+  {
+   "id": "sec:reduction",
+   "num": "5",
+   "titulo": "The finite reduction",
+   "resultados": [
+    {
+     "id": "thm:reduction",
+     "tipo": "theorem",
+     "num": "5.1",
+     "titulo": "finite reduction",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 19,
+     "usa": []
+    },
+    {
+     "id": "rem:area",
+     "tipo": "remark",
+     "num": "5.2",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 20,
+     "usa": [
+      "thm:reduction"
+     ]
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": []
+  },
+  {
+   "id": "sec:certificate",
+   "num": "6",
+   "titulo": "The certificate for \\(a\\le 5\\)",
+   "resultados": [
+    {
+     "id": "thm:rigid",
+     "tipo": "theorem",
+     "num": "6.1",
+     "titulo": "rigidity for \\(a\\le 5\\); computer-assisted",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 22,
+     "usa": [
+      "prop:Da",
+      "thm:reduction"
+     ]
+    },
+    {
+     "id": "cor:faith",
+     "tipo": "corollary",
+     "num": "6.2",
+     "titulo": "asymptotic faithfulness for \\(a\\le 5\\)",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 23,
+     "usa": [
+      "lem:amb",
+      "thm:rigid"
+     ]
+    },
+    {
+     "id": "prop:twonum",
+     "tipo": "proposition",
+     "num": "6.3",
+     "titulo": "two numerations of one progression; written proof",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 24,
+     "usa": [
+      "lem:P"
+     ]
+    },
+    {
+     "id": "cor:persist",
+     "tipo": "corollary",
+     "num": "6.4",
+     "titulo": "ambiguity of positive measure; written proof",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 26,
+     "usa": [
+      "prop:twonum"
+     ]
+    },
+    {
+     "id": "cor:deep",
+     "tipo": "corollary",
+     "num": "6.5",
+     "titulo": "no coincidence between deep cells; computer-assisted",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 30,
+     "usa": [
+      "thm:rigid"
+     ]
+    },
+    {
+     "id": "prop:tau",
+     "tipo": "proposition",
+     "num": "7.1",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "total"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 32,
+     "usa": [
+      "thm:reduction"
+     ]
+    },
+    {
+     "id": "cor:tau",
+     "tipo": "corollary",
+     "num": "7.2",
+     "titulo": "computer-assisted",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 32,
+     "usa": [
+      "thm:rigid",
+      "prop:tau"
+     ]
+    },
+    {
+     "id": "auto:remark-7.3",
+     "tipo": "remark",
+     "num": "7.3",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 33,
+     "usa": [
+      "prop:tau"
+     ]
+    },
+    {
+     "id": "prop:levels",
+     "tipo": "proposition",
+     "num": "7.4",
+     "titulo": "levels; written proof",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "total"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 33,
+     "usa": []
+    },
+    {
+     "id": "lem:formal",
+     "tipo": "lemma",
+     "num": "7.5",
+     "titulo": "formal sums and rank two; written proof",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 34,
+     "usa": [
+      "thm:reduction",
+      "prop:levels"
+     ]
+    },
+    {
+     "id": "thm:allpos",
+     "tipo": "theorem",
+     "num": "7.6",
+     "titulo": "pairs in the all-positive chamber; written proof",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 34,
+     "usa": [
+      "prop:tau",
+      "lem:formal"
+     ]
+    },
+    {
+     "id": "cor:allpos",
+     "tipo": "corollary",
+     "num": "7.7",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 36,
+     "usa": [
+      "thm:allpos"
+     ]
+    },
+    {
+     "id": "prop:P678",
+     "tipo": "proposition",
+     "num": "7.8",
+     "titulo": "computer-assisted",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 36,
+     "usa": [
+      "thm:allpos"
+     ]
+    },
+    {
+     "id": "cor:allpos-count",
+     "tipo": "corollary",
+     "num": "7.9",
+     "titulo": "computer-assisted",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 37,
+     "usa": [
+      "prop:P678"
+     ]
+    },
+    {
+     "id": "thm:nonint",
+     "tipo": "theorem",
+     "num": "7.10",
+     "titulo": "written proof",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "total"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 37,
+     "usa": []
+    },
+    {
+     "id": "cor:C2plus",
+     "tipo": "corollary",
+     "num": "7.11",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 38,
+     "usa": [
+      "thm:allpos",
+      "thm:nonint"
+     ]
+    },
+    {
+     "id": "conj:uniform",
+     "tipo": "conjecture",
+     "num": "7.12",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 38,
+     "usa": [
+      "prop:P678",
+      "cor:C2plus"
+     ]
+    },
+    {
+     "id": "thm:D",
+     "tipo": "theorem",
+     "num": "8.1",
+     "titulo": "Lemma D; computer-assisted",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 38,
+     "usa": [
+      "cor:deep",
+      "lem:C",
+      "lem:S"
+     ]
+    },
+    {
+     "id": "rem:thin-deep",
+     "tipo": "remark",
+     "num": "8.2",
+     "titulo": "",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 38,
+     "usa": [
+      "thm:D",
+      "prop:Os"
+     ]
+    },
+    {
+     "id": "lem:C",
+     "tipo": "lemma",
+     "num": "8.3",
+     "titulo": "Lemma C: covering; written proof",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 39,
+     "usa": [
+      "thm:reduction"
+     ]
+    },
+    {
+     "id": "lem:S",
+     "tipo": "lemma",
+     "num": "8.4",
+     "titulo": "Lemma S: recession; written proof",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 40,
+     "usa": [
+      "thm:reduction"
+     ]
+    },
+    {
+     "id": "prop:Os",
+     "tipo": "proposition",
+     "num": "9.1",
+     "titulo": "\\(O(s)\\) for \\(a=3\\)",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 42,
+     "usa": [
+      "prop:twonum"
+     ]
+    },
+    {
+     "id": "thm:F",
+     "tipo": "theorem",
+     "num": "9.2",
+     "titulo": "the families \\(F_1,\\dots ,F_5\\)",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 42,
+     "usa": [
+      "lem:M"
+     ]
+    },
+    {
+     "id": "auto:remark-9.3",
+     "tipo": "remark",
+     "num": "9.3",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 45,
+     "usa": [
+      "thm:F"
+     ]
+    },
+    {
+     "id": "thm:S1",
+     "tipo": "theorem",
+     "num": "9.4",
+     "titulo": "the family \\(S_1\\)",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 45,
+     "usa": [
+      "lem:P"
+     ]
+    },
+    {
+     "id": "cor:fibre4",
+     "tipo": "corollary",
+     "num": "9.5",
+     "titulo": "a fibre containing at least four cells",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 46,
+     "usa": [
+      "thm:S1"
+     ]
+    },
+    {
+     "id": "auto:remark-9.6",
+     "tipo": "remark",
+     "num": "9.6",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 47,
+     "usa": [
+      "thm:S1"
+     ]
+    },
+    {
+     "id": "thm:a3-families",
+     "tipo": "theorem",
+     "num": "9.7",
+     "titulo": "the listed classes for \\(a=3\\)",
+     "comprobado": [
+      {
+       "sistema": "isabelle",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 47,
+     "usa": [
+      "prop:Os",
+      "thm:F",
+      "cor:fibre4"
+     ]
+    },
+    {
+     "id": "conj:a3",
+     "tipo": "conjecture",
+     "num": "9.8",
+     "titulo": "structural formula; checked",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 47,
+     "usa": [
+      "thm:rigid",
+      "thm:a3-families"
+     ]
+    },
+    {
+     "id": "q:uniform",
+     "tipo": "question",
+     "num": "10.1",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 50,
+     "usa": [
+      "conj:uniform"
+     ]
+    },
+    {
+     "id": "q:N2N3",
+     "tipo": "question",
+     "num": "10.2",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 50,
+     "usa": [
+      "thm:allpos",
+      "thm:nonint"
+     ]
+    },
+    {
+     "id": "q:local",
+     "tipo": "question",
+     "num": "10.3",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 50,
+     "usa": [
+      "thm:D"
+     ]
+    },
+    {
+     "id": "q:amb",
+     "tipo": "question",
+     "num": "10.4",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 51,
+     "usa": [
+      "lem:amb",
+      "prop:dim"
+     ]
+    },
+    {
+     "id": "q:moments",
+     "tipo": "question",
+     "num": "10.5",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 52,
+     "usa": [
+      "thm:moments"
+     ]
+    },
+    {
+     "id": "prop:Nj",
+     "tipo": "proposition",
+     "num": "10.6",
+     "titulo": "written proof",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 52,
+     "usa": [
+      "lem:amb",
+      "thm:rigid"
+     ]
+    },
+    {
+     "id": "auto:question-10.7",
+     "tipo": "question",
+     "num": "10.7",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 52,
+     "usa": [
+      "prop:fibre",
+      "cor:fibre4",
+      "prop:Nj"
+     ]
+    },
+    {
+     "id": "q:profile",
+     "tipo": "question",
+     "num": "10.8",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 53,
+     "usa": [
+      "cor:persist"
+     ]
+    },
+    {
+     "id": "auto:question-10.9",
+     "tipo": "question",
+     "num": "10.9",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 54,
+     "usa": [
+      "prop:burnside"
+     ]
+    },
+    {
+     "id": "prop:wallk",
+     "tipo": "proposition",
+     "num": "10.10",
+     "titulo": "written proof",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": false,
+     "pagina": 54,
+     "usa": [
+      "prop:wall"
+     ]
+    },
+    {
+     "id": "auto:question-10.11",
+     "tipo": "question",
+     "num": "10.11",
+     "titulo": "",
+     "comprobado": [],
+     "explicacion": false,
+     "pagina": 54,
+     "usa": [
+      "prop:wallk"
+     ]
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": []
+  },
+  {
+   "id": "lm-tables",
+   "num": "",
+   "titulo": "📊 Tables",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "nota",
+     "clase": "lm-tintro",
+     "x": [
+      "Every table of the paper, in its order: click one to unfold it, with where the paper cites it, how its numbers were checked, and its data as CSV. The typeset table is one click away, on its page of the PDF."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 1."
+      ],
+      " Status of the results, row by row (Levels 1 and 2; the categories are explained at the end of the table)."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "result"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "status"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "2@l",
+            [
+             "em",
+             "Level 1"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "2.3",
+             "#prop:Da"
+            ],
+            " (linear term $D_a$ of $R(a,b)$; period divides $P_a$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            ", a consequence of the published count (checked exactly, $a\\le6$, every class mod $\\operatorname{lcm}(1,\\dots,2a)$); minimal period $=P_a$: $a\\le6$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "3.1",
+             "#prop:wall"
+            ],
+            " (wall weights)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(a), (c) and $\\omega\\ge1$; the crossing argument (b):"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corollary ",
+            [
+             "a",
+             "3.2",
+             "#cor:antichain"
+            ],
+            " (antichains)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(ii), (iii); (i):"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "3.5",
+             "#prop:fibre"
+            ],
+            " (fibres $\\le4ab+1$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(finite checks, $a\\le3$, $b\\le15$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Lemma ",
+            [
+             "a",
+             "3.6",
+             "#lem:amb"
+            ],
+            " ($E\\le\\operatorname{Amb}\\le2E$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(the counting lemma)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "3.7",
+             "#thm:moments"
+            ],
+            ", Proposition ",
+            [
+             "a",
+             "3.8",
+             "#prop:momentsQ"
+            ],
+            " (finitely many power sums)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "; the minimal number: $a\\le3$, $b\\le20$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "3.9",
+             "#prop:burnside"
+            ],
+            " ($W(a,a)\\le(R(a,a)+2a+1)/2$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "the counting step ($2W\\le R+f$); the geometric step:"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "3.11",
+             "#prop:pair-a2"
+            ],
+            " (one pair of $a=2$, every $b\\ge2$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(checked $b\\le300$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "4.1",
+             "#prop:dim"
+            ],
+            " (dimension criterion)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "5.1",
+             "#thm:reduction"
+            ],
+            " (finite reduction)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "; the encoding tested on exact data, $a\\le3$, $b\\le200$ (Appendix ",
+            [
+             "a",
+             "A",
+             "#sec:repro"
+            ],
+            ")"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "2@l",
+            [
+             "em",
+             "Level 2"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "6.1",
+             "#thm:rigid"
+            ],
+            ": $E(a,b)=O(b)$, $W(a,b)=C_ab^2+O(b)$ for $a=2,3,4,5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            ", conditional on the correctness of the program and of Theorem ",
+            [
+             "a",
+             "5.1",
+             "#thm:reduction"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corollary ",
+            [
+             "a",
+             "6.2",
+             "#cor:faith"
+            ],
+            " ($\\operatorname{Amb}/R=\\Theta_a(1/b)$ for $a=2,\\dots,5$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            ": a written consequence of Theorem ",
+            [
+             "a",
+             "6.1",
+             "#thm:rigid"
+            ],
+            " and Lemma ",
+            [
+             "a",
+             "3.6",
+             "#lem:amb"
+            ],
+            " (data in Table ",
+            [
+             "a",
+             "3",
+             "#tab:faith"
+            ],
+            ")"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "6.3",
+             "#prop:twonum"
+            ],
+            " (two numerations of one progression)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(i), and (ii) as a line of the arrangement that separates the two points; (iii), (iv):"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corollary ",
+            [
+             "a",
+             "6.4",
+             "#cor:persist"
+            ],
+            " (ambiguity of positive section measure, every $a\\ge2$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(segments checked in exact arithmetic, $a\\le6$, $b\\le60$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corollary ",
+            [
+             "a",
+             "6.5",
+             "#cor:deep"
+            ],
+            " (no coincidence between two deep cells, $a=3,4,5$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "7.1",
+             "#prop:tau"
+            ],
+            " (the identity for $\\tau$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "; Corollary ",
+            [
+             "a",
+             "7.2",
+             "#cor:tau"
+            ],
+            " (the $109$ candidates):"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "7.4",
+             "#prop:levels"
+            ],
+            " (levels of $C_+$, every $a$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Lemma ",
+            [
+             "a",
+             "7.5",
+             "#lem:formal"
+            ],
+            ", Theorem ",
+            [
+             "a",
+             "7.6",
+             "#thm:allpos"
+            ],
+            " (all-positive chamber, every $a\\ge2$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(checked: Corollary ",
+            [
+             "a",
+             "7.9",
+             "#cor:allpos-count"
+            ],
+            ", $a\\le6$; all templates, $a\\le15$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 4 in the PDF",
+         "pdf:4"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFresult%2Cstatus%0D%0A%5Cmulticolumn%7B2%7D%7B%40%7B%7Dl%7D%7BLevel%201%7D%0D%0A%22Proposition%20%5Cref%7Bprop%3ADa%7D%20%28linear%20term%20D_a%20of%20R%28a%2Cb%29%3B%20period%20divides%20P_a%29%22%2C%22%5CtagW%2C%20a%20consequence%20of%20the%20published%20count%20%28checked%20exactly%2C%20a%5Cle6%2C%20every%20class%20mod%20%5Coperatorname%7Blcm%7D%281%2C%5Cdots%2C2a%29%29%3B%20minimal%20period%20%3DP_a%3A%20%5CtagE%5C%20a%5Cle6%22%0D%0AProposition%20%5Cref%7Bprop%3Awall%7D%20%28wall%20weights%29%2C%22%5CtagI%5C%20%28a%29%2C%20%28c%29%20and%20%5Comega%5Cge1%3B%20the%20crossing%20argument%20%28b%29%3A%20%5CtagW%22%0D%0ACorollary%20%5Cref%7Bcor%3Aantichain%7D%20%28antichains%29%2C%22%5CtagI%5C%20%28ii%29%2C%20%28iii%29%3B%20%28i%29%3A%20%5CtagW%22%0D%0AProposition%20%5Cref%7Bprop%3Afibre%7D%20%28fibres%20%5Cle4ab%2B1%29%2C%22%5CtagW%5C%20%28finite%20checks%2C%20a%5Cle3%2C%20b%5Cle15%29%22%0D%0ALemma%20%5Cref%7Blem%3Aamb%7D%20%28E%5Cle%5Coperatorname%7BAmb%7D%5Cle2E%29%2C%5CtagI%5C%20%28the%20counting%20lemma%29%0D%0A%22Theorem%20%5Cref%7Bthm%3Amoments%7D%2C%20Proposition%20%5Cref%7Bprop%3AmomentsQ%7D%20%28finitely%20many%20power%20sums%29%22%2C%22%5CtagW%3B%20the%20minimal%20number%3A%20%5CtagE%5C%20a%5Cle3%2C%20b%5Cle20%22%0D%0A%22Proposition%20%5Cref%7Bprop%3Aburnside%7D%20%28W%28a%2Ca%29%5Cle%28R%28a%2Ca%29%2B2a%2B1%29/2%29%22%2C%5CtagI%5C%20the%20counting%20step%20%282W%5Cle%20R%2Bf%29%3B%20the%20geometric%20step%3A%20%5CtagW%0D%0A%22Proposition%20%5Cref%7Bprop%3Apair-a2%7D%20%28one%20pair%20of%20a%3D2%2C%20every%20b%5Cge2%29%22%2C%5CtagW%5C%20%28checked%20b%5Cle300%29%0D%0AProposition%20%5Cref%7Bprop%3Adim%7D%20%28dimension%20criterion%29%2C%5CtagW%0D%0ATheorem%20%5Cref%7Bthm%3Areduction%7D%20%28finite%20reduction%29%2C%22%5CtagW%3B%20the%20encoding%20tested%20on%20exact%20data%2C%20a%5Cle3%2C%20b%5Cle200%20%28Appendix%20%5Cref%7Bsec%3Arepro%7D%29%22%0D%0A%5Cmulticolumn%7B2%7D%7B%40%7B%7Dl%7D%7BLevel%202%7D%0D%0A%22Theorem%20%5Cref%7Bthm%3Arigid%7D%3A%20E%28a%2Cb%29%3DO%28b%29%2C%20W%28a%2Cb%29%3DC_ab%5E2%2BO%28b%29%20for%20a%3D2%2C3%2C4%2C5%22%2C%22%5CtagC%2C%20conditional%20on%20the%20correctness%20of%20the%20program%20and%20of%20Theorem%20%5Cref%7Bthm%3Areduction%7D%22%0D%0A%22Corollary%20%5Cref%7Bcor%3Afaith%7D%20%28%5Coperatorname%7BAmb%7D/R%3D%5CTheta_a%281/b%29%20for%20a%3D2%2C%5Cdots%2C5%29%22%2C%5CtagC%3A%20a%20written%20consequence%20of%20Theorem%20%5Cref%7Bthm%3Arigid%7D%20and%20Lemma%20%5Cref%7Blem%3Aamb%7D%20%28data%20in%20Table%20%5Cref%7Btab%3Afaith%7D%29%0D%0AProposition%20%5Cref%7Bprop%3Atwonum%7D%20%28two%20numerations%20of%20one%20progression%29%2C%22%5CtagI%5C%20%28i%29%2C%20and%20%28ii%29%20as%20a%20line%20of%20the%20arrangement%20that%20separates%20the%20two%20points%3B%20%28iii%29%2C%20%28iv%29%3A%20%5CtagW%22%0D%0A%22Corollary%20%5Cref%7Bcor%3Apersist%7D%20%28ambiguity%20of%20positive%20section%20measure%2C%20every%20a%5Cge2%29%22%2C%22%5CtagW%5C%20%28segments%20checked%20in%20exact%20arithmetic%2C%20a%5Cle6%2C%20b%5Cle60%29%22%0D%0A%22Corollary%20%5Cref%7Bcor%3Adeep%7D%20%28no%20coincidence%20between%20two%20deep%20cells%2C%20a%3D3%2C4%2C5%29%22%2C%5CtagC%0D%0AProposition%20%5Cref%7Bprop%3Atau%7D%20%28the%20identity%20for%20%5Ctau%29%2C%5CtagI%3B%20Corollary%20%5Cref%7Bcor%3Atau%7D%20%28the%20109%20candidates%29%3A%20%5CtagC%0D%0A%22Proposition%20%5Cref%7Bprop%3Alevels%7D%20%28levels%20of%20C_%2B%2C%20every%20a%29%22%2C%5CtagI%0D%0A%22Lemma%20%5Cref%7Blem%3Aformal%7D%2C%20Theorem%20%5Cref%7Bthm%3Aallpos%7D%20%28all-positive%20chamber%2C%20every%20a%5Cge2%29%22%2C%22%5CtagW%5C%20%28checked%3A%20Corollary%20%5Cref%7Bcor%3Aallpos-count%7D%2C%20a%5Cle6%3B%20all%20templates%2C%20a%5Cle15%29%22%0D%0A"
+        ],
+        "cited in §1 Introductioncited in §A Reproducibility and independent checks"
+       ]
+      }
+     ],
+     "id": "tab:status"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 2."
+      ],
+      " Status of the results (continued). ",
+      [
+       "em",
+       "Written proof"
+      ],
+      ": a mathematical argument given in the paper. ",
+      [
+       "em",
+       "Isabelle/HOL"
+      ],
+      ": the stated part is checked by the proof assistant (Section ",
+      [
+       "a",
+       "1",
+       "#sec:intro"
+      ],
+      ", Formalisation). ",
+      [
+       "em",
+       "Computer-assisted"
+      ],
+      ": a written reduction plus a finite exact computation in rational arithmetic that the result needs; no proof assistant was used for these, and the programs have not been checked by a human referee. ",
+      [
+       "em",
+       "Exact enumeration"
+      ],
+      ": exact data, with no conclusion for all $b$. ",
+      [
+       "em",
+       "Conjecture"
+      ],
+      ": not proved. The finite checks in parentheses, and the independent re-computations by an AI agent, are described in Appendix ",
+      [
+       "a",
+       "A",
+       "#sec:repro"
+      ],
+      ". Row colours: catW catWb written proof, catI catIb written proof with a part checked in Isabelle/HOL, catC catCb computer-assisted, catQ conjecture (two shades alternate within a category)."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "result"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "status"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "7.8",
+             "#prop:P678"
+            ],
+            " (candidates only in $C_+$; one row forces $m'=m$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "($a\\le6$; $a=6$ without regression)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "7.10",
+             "#thm:nonint"
+            ],
+            " (the shift is never an integer)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(the whole statement)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corollary ",
+            [
+             "a",
+             "7.11",
+             "#cor:C2plus"
+            ],
+            " (",
+            [
+             "a",
+             "(C1)",
+             "https://karlesmarin.github.io/blueprints/dyck-divisors-rigidity/pdf.html"
+            ],
+            ", ",
+            [
+             "a",
+             "(C2)",
+             "https://karlesmarin.github.io/blueprints/dyck-divisors-rigidity/pdf.html"
+            ],
+            " inside $C_+$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            ", from written and formalised results"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Conjecture ",
+            [
+             "a",
+             "7.12",
+             "#conj:uniform"
+            ],
+            " (candidates only in $C_+$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(checked $a\\le6$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "8.1",
+             "#thm:D"
+            ],
+            " (Lemma D for $a=3$, $b\\ge317$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(Lemmas ",
+            [
+             "a",
+             "8.3",
+             "#lem:C"
+            ],
+            " and ",
+            [
+             "a",
+             "8.4",
+             "#lem:S"
+            ],
+            ": )"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "2@l",
+            [
+             "em",
+             "Level 3"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "9.1",
+             "#prop:Os"
+            ],
+            " ($O(s)$ for $a=3$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "9.2",
+             "#thm:F"
+            ],
+            " (families $F_1,\\dots,F_5$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "the identities and the witnesses; the counts:"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "9.4",
+             "#thm:S1"
+            ],
+            " (family $S_1$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "the witnesses; the words, their equality and the count:"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corollary ",
+            [
+             "a",
+             "9.5",
+             "#cor:fibre4"
+            ],
+            " (a fibre with at least four cells)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "the equality of the four multisets; that the fibre has exactly four cells: observed"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "9.7",
+             "#thm:a3-families"
+            ],
+            " (lower bound by the coincidence graph)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "the counting implication; its premises are the results above"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Conjecture ",
+            [
+             "a",
+             "9.8",
+             "#conj:a3"
+            ],
+            ": the list is complete ($\\Rightarrow$), formula for $E(3,b)$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\ $b\\le170$, some $b\\le400$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "2@l",
+            [
+             "em",
+             "Section 10"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "10.6",
+             "#prop:Nj"
+            ],
+            " (fibre counts of fixed size are quasipolynomials of degree $\\le1$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            ", conditional on rigidity (so for $a=2,\\dots,5$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "10.10",
+             "#prop:wallk"
+            ],
+            " (wall weights for $k$ primes)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "(checked on the shape $(2,2,3)$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 8 in the PDF",
+         "pdf:8"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFresult%2Cstatus%0D%0AProposition%20%5Cref%7Bprop%3AP678%7D%20%28candidates%20only%20in%20C_%2B%3B%20one%20row%20forces%20m%27%3Dm%29%2C%5CtagC%5C%20%28a%5Cle6%3B%20a%3D6%20without%20regression%29%0D%0ATheorem%20%5Cref%7Bthm%3Anonint%7D%20%28the%20shift%20is%20never%20an%20integer%29%2C%5CtagI%5C%20%28the%20whole%20statement%29%0D%0A%22Corollary%20%5Cref%7Bcor%3AC2plus%7D%20%28%5Cref%7BC1%7D%2C%20%5Cref%7BC2%7D%20inside%20C_%2B%29%22%2C%22%5CtagW%2C%20from%20written%20and%20formalised%20results%22%0D%0AConjecture%20%5Cref%7Bconj%3Auniform%7D%20%28candidates%20only%20in%20C_%2B%29%2C%5CtagQ%5C%20%28checked%20a%5Cle6%29%0D%0A%22Theorem%20%5Cref%7Bthm%3AD%7D%20%28Lemma%20D%20for%20a%3D3%2C%20b%5Cge317%29%22%2C%5CtagC%5C%20%28Lemmas%20%5Cref%7Blem%3AC%7D%20and%20%5Cref%7Blem%3AS%7D%3A%20%5CtagW%29%0D%0A%5Cmulticolumn%7B2%7D%7B%40%7B%7Dl%7D%7BLevel%203%7D%0D%0AProposition%20%5Cref%7Bprop%3AOs%7D%20%28O%28s%29%20for%20a%3D3%29%2C%5CtagI%0D%0A%22Theorem%20%5Cref%7Bthm%3AF%7D%20%28families%20F_1%2C%5Cdots%2CF_5%29%22%2C%5CtagI%5C%20the%20identities%20and%20the%20witnesses%3B%20the%20counts%3A%20%5CtagW%0D%0ATheorem%20%5Cref%7Bthm%3AS1%7D%20%28family%20S_1%29%2C%22%5CtagI%5C%20the%20witnesses%3B%20the%20words%2C%20their%20equality%20and%20the%20count%3A%20%5CtagW%22%0D%0ACorollary%20%5Cref%7Bcor%3Afibre4%7D%20%28a%20fibre%20with%20at%20least%20four%20cells%29%2C%5CtagI%5C%20the%20equality%20of%20the%20four%20multisets%3B%20that%20the%20fibre%20has%20exactly%20four%20cells%3A%20observed%0D%0ATheorem%20%5Cref%7Bthm%3Aa3-families%7D%20%28lower%20bound%20by%20the%20coincidence%20graph%29%2C%5CtagI%5C%20the%20counting%20implication%3B%20its%20premises%20are%20the%20results%20above%0D%0A%22Conjecture%20%5Cref%7Bconj%3Aa3%7D%3A%20the%20list%20is%20complete%20%28%5CRightarrow%29%2C%20formula%20for%20E%283%2Cb%29%22%2C%22%5CtagQ%5C%20%5C%20%5CtagE%5C%20b%5Cle170%2C%20some%20b%5Cle400%22%0D%0A%5Cmulticolumn%7B2%7D%7B%40%7B%7Dl%7D%7BSection%20%5Cref%7Bsec%3Aopen%7D%7D%0D%0AProposition%20%5Cref%7Bprop%3ANj%7D%20%28fibre%20counts%20of%20fixed%20size%20are%20quasipolynomials%20of%20degree%20%5Cle1%29%2C%22%5CtagW%2C%20conditional%20on%20rigidity%20%28so%20%5CtagC%5C%20for%20a%3D2%2C%5Cdots%2C5%29%22%0D%0AProposition%20%5Cref%7Bprop%3Awallk%7D%20%28wall%20weights%20for%20k%20primes%29%2C%22%5CtagW%5C%20%28checked%20on%20the%20shape%20%282%2C2%2C3%29%29%22%0D%0A"
+        ],
+        "not cited in the text"
+       ]
+      }
+     ],
+     "id": "lm-table-2"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 2."
+      ],
+      " Output of the certificate. The last three columns concern ",
+      [
+       "a",
+       "(C2)",
+       "https://karlesmarin.github.io/blueprints/dyck-divisors-rigidity/pdf.html"
+      ],
+      ": pairs of pieces with the same signature and different vector formulas; those with an integer point mapped to an integer point; those with positive area. Running times: $57$ s for $a=4$, $167$ s for $a=5$. catX $a=1$, the positive control (a quadratic family is found); catC catCb $a=2,\\dots,5$, the computer-assisted cases."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$a$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "templ."
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "chambers"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "generic\\"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "rank $<2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "signatures"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "same sign.,\\\\$c$ differs"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "integer-\\"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "area $>0$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "1"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "4"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "10"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "20"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "7"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "9"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "8"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "8"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "2"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "14"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "25"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "238"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "83"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "6"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "3"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "36"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "47"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "1296"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "401"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "15"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "4"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "76"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "76"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "4712"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "1320"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "42"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "5"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "136"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "112"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "12 920"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "3452"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "45"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "0"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 21 in the PDF",
+         "pdf:21"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFa%2Ctempl.%2Cchambers%2C%5Cshortstack%7Bgeneric%5C%5Cpieces%7D%2Crank%20%3C2%2Csignatures%2C%22%5Cshortstack%7Bsame%20sign.%2C%5C%5Cc%20differs%7D%22%2C%5Cshortstack%7Binteger-%5C%5Ccompatible%7D%2Carea%20%3E0%0D%0A1%2C4%2C10%2C20%2C0%2C7%2C9%2C8%2C8%0D%0A2%2C14%2C25%2C238%2C0%2C83%2C6%2C0%2C0%0D%0A3%2C36%2C47%2C1296%2C0%2C401%2C15%2C0%2C0%0D%0A4%2C76%2C76%2C4712%2C0%2C1320%2C42%2C0%2C0%0D%0A5%2C136%2C112%2C12%20920%2C0%2C3452%2C45%2C0%2C0%0D%0A"
+        ],
+        "cited in §6.2 Resultscited in §6.5 Pairs with different signatures, and deep cellscited in §7 The denominator a+1",
+        [
+         "a",
+         "cited in Corollary 7.2",
+         "#cor:tau"
+        ]
+       ]
+      }
+     ],
+     "id": "tab:cert"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 3."
+      ],
+      " Cells whose word is shared by another cell, from exact enumeration (all values of $b$ in $2\\le b\\le100$ for $a=2$, $3\\le b\\le80$ for $a=3$, $4\\le b\\le40$ for $a=4$, $5\\le b\\le30$ for $a=5$; $E\\le\\operatorname{Amb}\\le2E$ holds in every one of the $240$ cases). For $b\\ge2a$ the product $b\\operatorname{Amb}/R$ stays between $1.14$ and $1.73$ ($a=2$), $0.97$ and $1.29$ ($a=3$), $0.90$ and $1.12$ ($a=4$), $0.75$ and $1.02$ ($a=5$). catE catEb exact enumeration; the two shades separate the values of $a$."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$a$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$R(a,b)$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\operatorname{Amb}(a,b)$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\operatorname{Amb}/R$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b\\operatorname{Amb}/R$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3143$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$260$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0827$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1.65$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$6913$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$381$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0551$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1.65$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$100$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$74370$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1278$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0172$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1.72$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$6216$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$361$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0581$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1.16$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$13702$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$540$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0394$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1.18$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$80$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$94932$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1451$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0153$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1.22$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$4$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$10359$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$496$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0479$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.96$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$4$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$22860$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$734$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0321$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.96$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$4$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$40$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$40246$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$975$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0242$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.97$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$15440$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$631$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0409$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.82$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$34095$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$903$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.0265$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.80$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 23 in the PDF",
+         "pdf:23"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFa%2Cb%2C%22R%28a%2Cb%29%22%2C%22%5Coperatorname%7BAmb%7D%28a%2Cb%29%22%2C%5Coperatorname%7BAmb%7D/R%2Cb%5Coperatorname%7BAmb%7D/R%0D%0A2%2C20%2C3143%2C260%2C0.0827%2C1.65%0D%0A2%2C30%2C6913%2C381%2C0.0551%2C1.65%0D%0A2%2C100%2C74370%2C1278%2C0.0172%2C1.72%0D%0A3%2C20%2C6216%2C361%2C0.0581%2C1.16%0D%0A3%2C30%2C13702%2C540%2C0.0394%2C1.18%0D%0A3%2C80%2C94932%2C1451%2C0.0153%2C1.22%0D%0A4%2C20%2C10359%2C496%2C0.0479%2C0.96%0D%0A4%2C30%2C22860%2C734%2C0.0321%2C0.96%0D%0A4%2C40%2C40246%2C975%2C0.0242%2C0.97%0D%0A5%2C20%2C15440%2C631%2C0.0409%2C0.82%0D%0A5%2C30%2C34095%2C903%2C0.0265%2C0.80%0D%0A"
+        ],
+        "cited in §1 Introductioncited in §6.2 Resultscited in §6.3 Faithfulness is a statement about cells, not about integerscited in §10 Open questionscited in §A Reproducibility and independent checks"
+       ]
+      }
+     ],
+     "id": "tab:faith"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 4."
+      ],
+      " Proportion of ambiguous cells (the word is shared with another cell), counted three ways, rounded to three decimals (so $0.026$ here is the $0.0265$ of Table ",
+      [
+       "a",
+       "3",
+       "#tab:faith"
+      ],
+      "). ",
+      [
+       "em",
+       "Integer sample"
+      ],
+      ": the integers $2^{e-1}r^as^b$ with odd primes $r\\ne s\\le2000$ (about $10^7$ per row), computed with exact integer words; a word is ambiguous if its cell has a fibre of at least two cells. ",
+      [
+       "em",
+       "Section measure"
+      ],
+      ": the measure $\\mu_{a,b}$ of the text; the choice of $\\theta$-range is a design choice, not a canonical measure. Numerical, not proved. The shading only separates the values of $a$."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$a$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$R(a,b)$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "cells, $\\operatorname{Amb}/R$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "integer sample"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "section measure"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3143$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.083$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.082$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.203$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$40$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$12150$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.042$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.071$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.136$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$6216$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.058$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.052$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.182$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$40$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$24109$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.030$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.032$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.121$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$15440$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.041$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.080$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.168$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$34095$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.026$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.059$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0.141$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 25 in the PDF",
+         "pdf:25"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFa%2Cb%2C%22R%28a%2Cb%29%22%2C%22cells%2C%20%5Coperatorname%7BAmb%7D/R%22%2Cinteger%20sample%2Csection%20measure%0D%0A2%2C20%2C3143%2C0.083%2C0.082%2C0.203%0D%0A2%2C40%2C12150%2C0.042%2C0.071%2C0.136%0D%0A3%2C20%2C6216%2C0.058%2C0.052%2C0.182%0D%0A3%2C40%2C24109%2C0.030%2C0.032%2C0.121%0D%0A5%2C20%2C15440%2C0.041%2C0.080%2C0.168%0D%0A5%2C30%2C34095%2C0.026%2C0.059%2C0.141%0D%0A"
+        ],
+        "cited in §6.3 Faithfulness is a statement about cells, not about integerscited in §A Reproducibility and independent checks"
+       ]
+      }
+     ],
+     "id": "tab:measures"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 5."
+      ],
+      " Words shared by two distinct two-prime shapes with $K$ divisors (all pairs, $12\\le K\\le48$; ranges over the pairs with the same $K$). ",
+      [
+       "em",
+       "Share of"
+      ],
+      "$L(K-1)$: $K/|L(a,b)\\cap L(a',b')|$, the part explained by the common coarsening. Of the remaining words, ",
+      [
+       "em",
+       "one fine cell"
+      ],
+      ": one cell of the arrangement of the finest shape with $K$ divisors meets both embedded shapes; ",
+      [
+       "em",
+       "no common cell found"
+      ],
+      ": the word is not explained by a common fine cell under the embeddings tested, so the two shapes reach it, as far as tested, through different fine cells. Exact computation in rational arithmetic; a numerical observation, not a theorem. The shading only alternates the values of $K$."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$K$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "pairs"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$|L(a,b)\\cap L(a',b')|$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "share of $L(K-1)$ (%)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "one fine cell"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "no common cell found"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$12$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$28$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$43$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$15$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$16$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$33$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$48$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$17$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$18$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$47$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$38$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$27$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$2$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$20$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$56$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$36$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$4$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$24$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$68$–$92$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$26$–$35$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$133$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$28$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$94$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$60$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$6$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$91$–$113$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$27$–$33$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$152$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$54$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$101$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$68$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$36$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$6$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$83$–$151$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$24$–$43$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$336$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$133$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$40$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$130$–$189$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$21$–$31$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$255$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$84$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$42$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$139$–$169$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$25$–$30$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$230$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$95$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$44$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$169$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$26$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$110$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$15$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$45$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$188$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$24$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$90$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$53$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$48$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$6$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$166$–$212$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$23$–$29$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$618$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$231$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "total"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$3979$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$1127$ words"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$2143$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$709$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 30 in the PDF",
+         "pdf:30"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFK%2Cpairs%2C%22%7CL%28a%2Cb%29%5Ccap%20L%28a%27%2Cb%27%29%7C%22%2Cshare%20of%20L%28K-1%29%20%28%5C%25%29%2Cone%20fine%20cell%2Cno%20common%20cell%20found%0D%0A12%2C1%2C28%2C43%2C15%2C1%0D%0A16%2C1%2C33%2C48%2C17%2C0%0D%0A18%2C1%2C47%2C38%2C27%2C2%0D%0A20%2C1%2C56%2C36%2C32%2C4%0D%0A24%2C3%2C68--92%2C26--35%2C133%2C30%0D%0A28%2C1%2C94%2C30%2C60%2C6%0D%0A30%2C3%2C91--113%2C27--33%2C152%2C54%0D%0A32%2C1%2C101%2C32%2C68%2C1%0D%0A36%2C6%2C83--151%2C24--43%2C336%2C133%0D%0A40%2C3%2C130--189%2C21--31%2C255%2C84%0D%0A42%2C3%2C139--169%2C25--30%2C230%2C95%0D%0A44%2C1%2C169%2C26%2C110%2C15%0D%0A45%2C1%2C188%2C24%2C90%2C53%0D%0A48%2C6%2C166--212%2C23--29%2C618%2C231%0D%0Atotal%2C32%2C3979%2C1127%20words%2C2143%2C709%0D%0A"
+        ],
+        "cited in §6.4 Words shared by two shapes with the same number of divisors"
+       ]
+      }
+     ],
+     "id": "tab:shapes"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 6."
+      ],
+      " Witnesses for $F_1,\\dots,F_5$. The fourth column lists $\\Lambda+h\\theta-c_h\\in(0,1)$ for the coordinates that are written out in Theorem ",
+      [
+       "a",
+       "9.2",
+       "#thm:F"
+      ],
+      " (when one of them equals $b$, as $z=b$ for $i=0$ in $F_1$, the value $b+\\text{offset}$ still clips to $b$); the fifth gives a lower bound, valid for all $i\\ge0$, of $\\Lambda+h\\theta-b$ for the coordinates equal to $b$. All offsets are affine and do not depend on $(b,i)$, the fractional parts of $\\Lambda$ and $\\theta$ make every $\\Lambda+h\\theta$ a non-integer, and $\\Lambda,\\theta>0$ in the stated ranges. The shading only separates the families."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "vector"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\Lambda$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\theta$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\Lambda+h\\theta-c_h$ (free $h$, from $h=-3$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\Lambda+h\\theta-b$ (other $h$)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_1$: $P$, $\\varepsilon=0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b+\\frac74$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac14,\\frac34,\\frac14$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac74$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_1$: $Q$, $\\varepsilon=0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b+\\frac16$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac23$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac16,\\frac56,\\frac12$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac16$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_1$: $P$, $\\varepsilon=1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b+\\frac94$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac34,\\frac14,\\frac34$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac94$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_1$: $Q$, $\\varepsilon=1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b+\\frac14$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac12$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac34,\\frac14,\\frac34$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac14$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_2$: $P$, $\\varepsilon=0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-i+\\frac16$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac43$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac16,\\frac12,\\frac56,\\frac16$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac32$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_2$: $Q$, $\\varepsilon=0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-i-\\frac58$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac34$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac18,\\frac78,\\frac58,\\frac38$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac18$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_2$: $P$, $\\varepsilon=1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-i+\\frac56$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac43$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac56,\\frac16,\\frac12,\\frac56$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac{13}6$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_2$: $Q$, $\\varepsilon=1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-i-\\frac16$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac23$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac56,\\frac12,\\frac16,\\frac56$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac12$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_3$: $P$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b+i+\\frac{13}2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+4$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac12,\\frac12$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac52$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_3$: $Q$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b+i+\\frac{11}4$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac52$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac14,\\frac34$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac14$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_4$: $P$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-i+\\frac34$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac32$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac14,\\frac34,\\frac14,\\frac34$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac94$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_4$: $Q$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-i-\\frac12$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac23$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac12,\\frac16,\\frac56,\\frac12$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac16$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_5$: $P$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-2i-\\frac{11}6$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac53$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac16,\\frac56,\\frac12,\\frac16,\\frac56$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac32$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$F_5$: $Q$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$b-2i-\\frac{13}6$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$i+\\frac43$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\frac56,\\frac16,\\frac12,\\frac56,\\frac16$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\ge\\frac12$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 43 in the PDF",
+         "pdf:43"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BFvector%2C%5CLambda%2C%5Ctheta%2C%22%5CLambda%2Bh%5Ctheta-c_h%20%28free%20h%2C%20from%20h%3D-3%29%22%2C%5CLambda%2Bh%5Ctheta-b%20%28other%20h%29%0D%0A%22F_1%3A%20P%2C%20%5Cvarepsilon%3D0%22%2Cb%2B%5Cfrac74%2Ci%2B%5Cfrac32%2C%22%5Cfrac14%2C%5Cfrac34%2C%5Cfrac14%22%2C%5Cge%5Cfrac74%0D%0A%22F_1%3A%20Q%2C%20%5Cvarepsilon%3D0%22%2Cb%2B%5Cfrac16%2Ci%2B%5Cfrac23%2C%22%5Cfrac16%2C%5Cfrac56%2C%5Cfrac12%22%2C%5Cge%5Cfrac16%0D%0A%22F_1%3A%20P%2C%20%5Cvarepsilon%3D1%22%2Cb%2B%5Cfrac94%2Ci%2B%5Cfrac32%2C%22%5Cfrac34%2C%5Cfrac14%2C%5Cfrac34%22%2C%5Cge%5Cfrac94%0D%0A%22F_1%3A%20Q%2C%20%5Cvarepsilon%3D1%22%2Cb%2B%5Cfrac14%2Ci%2B%5Cfrac12%2C%22%5Cfrac34%2C%5Cfrac14%2C%5Cfrac34%22%2C%5Cge%5Cfrac14%0D%0A%22F_2%3A%20P%2C%20%5Cvarepsilon%3D0%22%2Cb-i%2B%5Cfrac16%2Ci%2B%5Cfrac43%2C%22%5Cfrac16%2C%5Cfrac12%2C%5Cfrac56%2C%5Cfrac16%22%2C%5Cge%5Cfrac32%0D%0A%22F_2%3A%20Q%2C%20%5Cvarepsilon%3D0%22%2Cb-i-%5Cfrac58%2Ci%2B%5Cfrac34%2C%22%5Cfrac18%2C%5Cfrac78%2C%5Cfrac58%2C%5Cfrac38%22%2C%5Cge%5Cfrac18%0D%0A%22F_2%3A%20P%2C%20%5Cvarepsilon%3D1%22%2Cb-i%2B%5Cfrac56%2Ci%2B%5Cfrac43%2C%22%5Cfrac56%2C%5Cfrac16%2C%5Cfrac12%2C%5Cfrac56%22%2C%5Cge%5Cfrac%7B13%7D6%0D%0A%22F_2%3A%20Q%2C%20%5Cvarepsilon%3D1%22%2Cb-i-%5Cfrac16%2Ci%2B%5Cfrac23%2C%22%5Cfrac56%2C%5Cfrac12%2C%5Cfrac16%2C%5Cfrac56%22%2C%5Cge%5Cfrac12%0D%0AF_3%3A%20P%2Cb%2Bi%2B%5Cfrac%7B13%7D2%2Ci%2B4%2C%22%5Cfrac12%2C%5Cfrac12%22%2C%5Cge%5Cfrac52%0D%0AF_3%3A%20Q%2Cb%2Bi%2B%5Cfrac%7B11%7D4%2Ci%2B%5Cfrac52%2C%22%5Cfrac14%2C%5Cfrac34%22%2C%5Cge%5Cfrac14%0D%0AF_4%3A%20P%2Cb-i%2B%5Cfrac34%2Ci%2B%5Cfrac32%2C%22%5Cfrac14%2C%5Cfrac34%2C%5Cfrac14%2C%5Cfrac34%22%2C%5Cge%5Cfrac94%0D%0AF_4%3A%20Q%2Cb-i-%5Cfrac12%2Ci%2B%5Cfrac23%2C%22%5Cfrac12%2C%5Cfrac16%2C%5Cfrac56%2C%5Cfrac12%22%2C%5Cge%5Cfrac16%0D%0AF_5%3A%20P%2Cb-2i-%5Cfrac%7B11%7D6%2Ci%2B%5Cfrac53%2C%22%5Cfrac16%2C%5Cfrac56%2C%5Cfrac12%2C%5Cfrac16%2C%5Cfrac56%22%2C%5Cge%5Cfrac32%0D%0AF_5%3A%20Q%2Cb-2i-%5Cfrac%7B13%7D6%2Ci%2B%5Cfrac43%2C%22%5Cfrac56%2C%5Cfrac16%2C%5Cfrac12%2C%5Cfrac56%2C%5Cfrac16%22%2C%5Cge%5Cfrac12%0D%0A"
+        ],
+        "cited in §1 Introductioncited in §9.2 Five families next to the upper clippingcited in §A Reproducibility and independent checks"
+       ]
+      }
+     ],
+     "id": "tab:witF"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table without a number"
+      ],
+      ", in the text of §9.2 Five families next to the upper clipping"
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$[0,i]$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$[i+1,1+2i]$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$[2+2i,2+3i]$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$[3+3i,3+4i]$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "row $0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$+1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$+2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$+1$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "row $1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$-1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$+1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "row $2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$-2$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$-1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "row $3$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$-1$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$0$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: blue shade = the number’s size within its column."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%2C%22%5B0%2Ci%5D%22%2C%22%5Bi%2B1%2C1%2B2i%5D%22%2C%22%5B2%2B2i%2C2%2B3i%5D%22%2C%22%5B3%2B3i%2C3%2B4i%5D%22%0D%0Arow%200%2C0%2C%2B1%2C%2B2%2C%2B1%0D%0Arow%201%2C-1%2C0%2C%2B1%2C0%0D%0Arow%202%2C-2%2C-1%2C0%2C0%0D%0Arow%203%2C-1%2C0%2C0%2C0%0D%0A"
+        ]
+       ]
+      }
+     ],
+     "id": "lm-table-u1"
+    }
+   ]
+  }
+ ],
+ "pdf": "https://zenodo.org/api/records/24572754/files/Marin_Dyck_words_of_divisors_II.pdf/content",
+ "macros": {},
+ "referencias": [
+  "I",
+  "Alekseyev",
+  "AcketaZunic",
+  "Zunic2011",
+  "RC-FOM",
+  "GinsburgSpanier",
+  "RC-lang",
+  "RC-words",
+  "Woods2015",
+  "Hoffman",
+  "Mignosi",
+  "BerstelPocchiola",
+  "Lothaire",
+  "HaukkanenMerikoski",
+  "Hajos53",
+  "Lenstra99",
+  "Schrijver",
+  "Lipatov",
+  "Frid",
+  "FridJamet",
+  "HallTenenbaum",
+  "KLB",
+  "KoivusaloWalton",
+  "Julien",
+  "McAllisterWoods",
+  "Zaslavsky",
+  "OEIS"
+ ],
+ "grafo": "formal"
+}
