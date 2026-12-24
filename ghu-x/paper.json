@@ -45,7 +45,8 @@
        "destino": "pagina:dep_graph_document#th:levi"
       }
      ],
-     "pagina": 7
+     "pagina": 7,
+     "y": 0.5366
     },
     {
      "id": "pr:defecto",
@@ -65,7 +66,8 @@
        "destino": "pagina:dep_graph_document#pr:defecto"
       }
      ],
-     "pagina": 9
+     "pagina": 9,
+     "y": 0.2385
     },
     {
      "id": "cor:defectogeneral",
@@ -86,7 +88,8 @@
        "destino": "pagina:dep_graph_document#cor:defectogeneral"
       }
      ],
-     "pagina": 9
+     "pagina": 9,
+     "y": 0.5539
     }
    ],
    "pagina": 6,
@@ -132,7 +135,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-2"
       }
      ],
-     "pagina": 11
+     "pagina": 11,
+     "y": 0.1984
     },
     {
      "id": "cor:socios",
@@ -165,7 +169,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-2"
       }
      ],
-     "pagina": 11
+     "pagina": 11,
+     "y": 0.697
     },
     {
      "id": "th:restoX",
@@ -188,7 +193,8 @@
        "destino": "pagina:dep_graph_document#th:restoX"
       }
      ],
-     "pagina": 12
+     "pagina": 12,
+     "y": 0.3456
     },
     {
      "id": "pr:lineas",
@@ -213,7 +219,8 @@
        "destino": "pagina:dep_graph_document#pr:lineas"
       }
      ],
-     "pagina": 13
+     "pagina": 13,
+     "y": 0.4432
     },
     {
      "id": "th:pendientes",
@@ -240,7 +247,8 @@
        "destino": "pagina:dep_graph_document#th:pendientes"
       }
      ],
-     "pagina": 13
+     "pagina": 13,
+     "y": 0.8504
     },
     {
      "id": "th:tresramas",
@@ -269,7 +277,8 @@
        "destino": "pagina:dep_graph_document#th:tresramas"
       }
      ],
-     "pagina": 15
+     "pagina": 15,
+     "y": 0.1935
     }
    ],
    "pagina": 10,
@@ -341,7 +350,8 @@
        "destino": "#pr:camino"
       }
      ],
-     "pagina": 16
+     "pagina": 16,
+     "y": 0.2374
     },
     {
      "id": "th:condicion",
@@ -381,7 +391,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-4"
       }
      ],
-     "pagina": 19
+     "pagina": 19,
+     "y": 0.2557
     },
     {
      "id": "pr:positiva",
@@ -414,7 +425,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-4"
       }
      ],
-     "pagina": 20
+     "pagina": 20,
+     "y": 0.2391
     }
    ],
    "pagina": 16,
@@ -463,7 +475,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-5"
       }
      ],
-     "pagina": 22
+     "pagina": 22,
+     "y": 0.812
     },
     {
      "id": "th:siete",
@@ -501,7 +514,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-6"
       }
      ],
-     "pagina": 24
+     "pagina": 24,
+     "y": 0.4052
     },
     {
      "id": "th:activa",
@@ -541,7 +555,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-6"
       }
      ],
-     "pagina": 24
+     "pagina": 24,
+     "y": 0.8032
     },
     {
      "id": "th:sonda",
@@ -581,7 +596,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-1"
       }
      ],
-     "pagina": 26
+     "pagina": 26,
+     "y": 0.8128
     },
     {
      "id": "co:seis",
@@ -608,7 +624,8 @@
        "destino": "pagina:dep_graph_document#co:seis"
       }
      ],
-     "pagina": 27
+     "pagina": 27,
+     "y": 0.2113
     },
     {
      "id": "th:muestras",
@@ -646,7 +663,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-7"
       }
      ],
-     "pagina": 27
+     "pagina": 27,
+     "y": 0.5888
     }
    ],
    "pagina": 22,
@@ -685,7 +703,8 @@
        "destino": "pagina:dep_graph_document#th:menores"
       }
      ],
-     "pagina": 30
+     "pagina": 30,
+     "y": 0.5256
     },
     {
      "id": "co:puertos",
@@ -705,7 +724,8 @@
        "destino": "pagina:dep_graph_document#co:puertos"
       }
      ],
-     "pagina": 31
+     "pagina": 31,
+     "y": 0.2514
     },
     {
      "id": "th:sector",
@@ -736,7 +756,8 @@
        "destino": "pagina:dep_graph_document#th:sector"
       }
      ],
-     "pagina": 31
+     "pagina": 31,
+     "y": 0.6575
     },
     {
      "id": "co:rango",
@@ -769,7 +790,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#lab-1"
       }
      ],
-     "pagina": 33
+     "pagina": 33,
+     "y": 0.5714
     },
     {
      "id": "lem:monotono",
@@ -802,7 +824,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-8"
       }
      ],
-     "pagina": 34
+     "pagina": 34,
+     "y": 0.4351
     },
     {
      "id": "co:dosmodulos",
@@ -833,7 +856,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-8"
       }
      ],
-     "pagina": 34
+     "pagina": 34,
+     "y": 0.5357
     },
     {
      "id": "th:relativa",
@@ -868,7 +892,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-8"
       }
      ],
-     "pagina": 35
+     "pagina": 35,
+     "y": 0.3088
     }
    ],
    "pagina": 29,
@@ -911,7 +936,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-3"
       }
      ],
-     "pagina": 36
+     "pagina": 36,
+     "y": 0.7783
     },
     {
      "id": "co:tres",
@@ -933,7 +959,8 @@
        "destino": "pagina:dep_graph_document#co:tres"
       }
      ],
-     "pagina": 37
+     "pagina": 37,
+     "y": 0.2872
     },
     {
      "id": "th:direcciones",
@@ -964,7 +991,8 @@
        "destino": "pagina:dep_graph_document#th:direcciones"
       }
      ],
-     "pagina": 37
+     "pagina": 37,
+     "y": 0.5795
     },
     {
      "id": "co:vuelta",
@@ -1000,7 +1028,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-1"
       }
      ],
-     "pagina": 38
+     "pagina": 38,
+     "y": 0.1581
     },
     {
      "id": "co:sondacompleja",
@@ -1034,7 +1063,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-1"
       }
      ],
-     "pagina": 38
+     "pagina": 38,
+     "y": 0.492
     },
     {
      "id": "th:interno",
@@ -1069,7 +1099,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-9"
       }
      ],
-     "pagina": 39
+     "pagina": 39,
+     "y": 0.3079
     }
    ],
    "pagina": 36,
@@ -1115,7 +1146,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-10"
       }
      ],
-     "pagina": 43
+     "pagina": 43,
+     "y": 0.3789
     },
     {
      "id": "th:toro",
@@ -1160,7 +1192,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-11"
       }
      ],
-     "pagina": 44
+     "pagina": 44,
+     "y": 0.1818
     },
     {
      "id": "pr:lazo",
@@ -1196,7 +1229,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-12"
       }
      ],
-     "pagina": 46
+     "pagina": 46,
+     "y": 0.7308
     },
     {
      "id": "th:doslazos",
@@ -1233,7 +1267,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-12"
       }
      ],
-     "pagina": 47
+     "pagina": 47,
+     "y": 0.2702
     }
    ],
    "pagina": 42,
@@ -1275,7 +1310,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-19"
       }
      ],
-     "pagina": 48
+     "pagina": 48,
+     "y": 0.878
     },
     {
      "id": "th:tasa",
@@ -1312,7 +1348,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-19"
       }
      ],
-     "pagina": 50
+     "pagina": 50,
+     "y": 0.09
     }
    ],
    "pagina": 47,
@@ -1359,7 +1396,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-13"
       }
      ],
-     "pagina": 52
+     "pagina": 52,
+     "y": 0.551
     },
     {
      "id": "th:tres-triangulos",
@@ -1408,7 +1446,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-14"
       }
      ],
-     "pagina": 53
+     "pagina": 53,
+     "y": 0.6295
     },
     {
      "id": "pr:triples",
@@ -1441,7 +1480,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-13"
       }
      ],
-     "pagina": 54
+     "pagina": 54,
+     "y": 0.3303
     },
     {
      "id": "pr:holder",
@@ -1474,7 +1514,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-14"
       }
      ],
-     "pagina": 55
+     "pagina": 55,
+     "y": 0.5299
     },
     {
      "id": "co:nulos-ventanas",
@@ -1494,7 +1535,8 @@
        "destino": "pagina:dep_graph_document#co:nulos-ventanas"
       }
      ],
-     "pagina": 56
+     "pagina": 56,
+     "y": 0.442
     },
     {
      "id": "pr:minimo-secantes",
@@ -1512,7 +1554,8 @@
        "destino": "pagina:dep_graph_document#pr:minimo-secantes"
       }
      ],
-     "pagina": 56
+     "pagina": 56,
+     "y": 0.6505
     },
     {
      "id": "pr:ventanas-secantes",
@@ -1545,7 +1588,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-14"
       }
      ],
-     "pagina": 57
+     "pagina": 57,
+     "y": 0.3264
     }
    ],
    "pagina": 51,
@@ -1585,7 +1629,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-15"
       }
      ],
-     "pagina": 60
+     "pagina": 60,
+     "y": 0.6923
     },
     {
      "id": "pr:dipolo",
@@ -1618,7 +1663,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-16"
       }
      ],
-     "pagina": 63
+     "pagina": 63,
+     "y": 0.2121
     },
     {
      "id": "pr:radiativa",
@@ -1649,7 +1695,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#lab-2"
       }
      ],
-     "pagina": 65
+     "pagina": 65,
+     "y": 0.1265
     },
     {
      "id": "pr:solapamiento",
@@ -1692,7 +1739,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-18"
       }
      ],
-     "pagina": 68
+     "pagina": 68,
+     "y": 0.5391
     }
    ],
    "pagina": 58,
@@ -1732,7 +1780,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-5"
       }
      ],
-     "pagina": 73
+     "pagina": 73,
+     "y": 0.1096
     },
     {
      "id": "cor:estricta",
@@ -1760,7 +1809,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-5"
       }
      ],
-     "pagina": 74
+     "pagina": 74,
+     "y": 0.6769
     }
    ],
    "pagina": 73,
@@ -1799,7 +1849,8 @@
        "destino": "pagina:dep_graph_document#lem:peso"
       }
      ],
-     "pagina": 77
+     "pagina": 77,
+     "y": 0.1743
     }
    ],
    "pagina": 77,
@@ -1839,7 +1890,8 @@
        "destino": "https://karlesmarin.github.io/blueprints/ghu-x/lab/ghu-x-3d.html?lang=en#fig-6"
       }
      ],
-     "pagina": 80
+     "pagina": 80,
+     "y": 0.8064
     }
    ],
    "pagina": 80,
@@ -1871,7 +1923,8 @@
        "destino": "pagina:dep_graph_document#prop:testpar"
       }
      ],
-     "pagina": 89
+     "pagina": 89,
+     "y": 0.3197
     },
     {
      "id": "prop:visibilidadpar",
@@ -1894,7 +1947,8 @@
        "destino": "pagina:dep_graph_document#prop:visibilidadpar"
       }
      ],
-     "pagina": 90
+     "pagina": 90,
+     "y": 0.0802
     }
    ],
    "pagina": 88,
@@ -2106,5 +2160,6 @@
   "bib-RadGN",
   "bib-PolyGrass"
  ],
- "grafo": "relaciones"
+ "grafo": "relaciones",
+ "pdf_md5": "bc998a3b56f8ff6ab433394708133c98"
 }
